@@ -1,0 +1,13 @@
+import re
+def search_motif(t,s):
+    p=re.compile(s)
+    motif=[]
+    for mo in p.finditer(t):
+        motif.append(mo.start())
+        if motif:
+            return motif
+        else:
+            return[-1]
+t=input("Enter sequence : ")
+s=input("Enter pattern to search : ")
+print(search_motif(t,s))
